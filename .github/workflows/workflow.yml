@@ -1,0 +1,38 @@
+# GitHub Actions workflow for building the albums-api and running frontend tests
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v3
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build API
+        run: dotnet build ./albums-api/albums-api.csproj --configuration Release
+
+  frontend-tests:
+    runs-on: ubuntu-latest
+    needs: build-api
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install deps
+        run: |
+          cd album-viewer
+          npm ci
+      - name: Run tests
+        run: |
+          cd album-viewer
+          npm test
