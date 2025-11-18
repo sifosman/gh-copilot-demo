@@ -1,0 +1,8 @@
+{
+  "title": "🎵 Collection d'albums",
+  "subtitle": "Découvrez des albums de musique incroyables",
+  "loading": "Chargement des albums...",
+  "retry": "Réessayer",
+  "error": "Échec du chargement des albums. Veuillez vérifier que l'API fonctionne.",
+  "language": "Langue"
+}

@@ -1,19 +1,31 @@
 <template>
   <div class="app">
     <header class="header">
-      <h1>🎵 Album Collection</h1>
-      <p>Discover amazing music albums</p>
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <div>
+          <h1>{{ $t('title') }}</h1>
+          <p>{{ $t('subtitle') }}</p>
+        </div>
+        <div>
+          <label for="lang-select" style="margin-right: 0.5em;">{{ $t('language') }}:</label>
+          <select id="lang-select" v-model="locale" @change="changeLang">
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+          </select>
+        </div>
+      </div>
     </header>
 
     <main class="main">
       <div v-if="loading" class="loading">
         <div class="spinner"></div>
-        <p>Loading albums...</p>
+        <p>{{ $t('loading') }}</p>
       </div>
 
       <div v-else-if="error" class="error">
-        <p>{{ error }}</p>
-        <button @click="fetchAlbums" class="retry-btn">Try Again</button>
+        <p>{{ $t('error') }}</p>
+        <button @click="fetchAlbums" class="retry-btn">{{ $t('retry') }}</button>
       </div>
 
       <div v-else class="albums-grid">
@@ -28,32 +40,39 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
-import axios from 'axios'
-import AlbumCard from './components/AlbumCard.vue'
-import type { Album } from './types/album'
+import { ref, onMounted, computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import axios from 'axios';
+import AlbumCard from './components/AlbumCard.vue';
+import type { Album } from './types/album';
 
-const albums = ref<Album[]>([])
-const loading = ref<boolean>(true)
-const error = ref<string | null>(null)
+const albums = ref<Album[]>([]);
+const loading = ref<boolean>(true);
+const error = ref<string | null>(null);
+
+const { locale } = useI18n();
 
 const fetchAlbums = async (): Promise<void> => {
   try {
-    loading.value = true
-    error.value = null
-    const response = await axios.get<Album[]>('/albums')
-    albums.value = response.data
+    loading.value = true;
+    error.value = null;
+    const response = await axios.get<Album[]>('/albums');
+    albums.value = response.data;
   } catch (err) {
-    error.value = 'Failed to load albums. Please make sure the API is running.'
-    console.error('Error fetching albums:', err)
+    error.value = 'error';
+    console.error('Error fetching albums:', err);
   } finally {
-    loading.value = false
+    loading.value = false;
   }
-}
+};
+
+const changeLang = () => {
+  // locale is a ref, v-model updates it
+};
 
 onMounted(() => {
-  fetchAlbums()
-})
+  fetchAlbums();
+});
 </script>
 
 <style scoped>

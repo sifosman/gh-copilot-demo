@@ -1,0 +1,8 @@
+{
+  "title": "🎵 Album Collection",
+  "subtitle": "Discover amazing music albums",
+  "loading": "Loading albums...",
+  "retry": "Try Again",
+  "error": "Failed to load albums. Please make sure the API is running.",
+  "language": "Language"
+}
